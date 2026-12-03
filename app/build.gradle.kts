@@ -294,7 +294,11 @@ tasks.register<JacocoReport>("jacocoTestReportDebug") {
 
 // Gradle Build Utilities - Revision 2026.01.22.01
 private fun ApplicationExtension.setupSdkVersionsFromVersionCatalog() {
-    compileSdk = libs.versions.compileSdk.get().toInt()
+    compileSdk {
+        version = release(libs.versions.compileSdk.get().toInt()) {
+            minorApiLevel = libs.versions.compileSdkMinor.get().toInt()
+        }
+    }
     defaultConfig {
         minSdk = libs.versions.minSdk.get().toInt()
         targetSdk = libs.versions.targetSdk.get().toInt()
